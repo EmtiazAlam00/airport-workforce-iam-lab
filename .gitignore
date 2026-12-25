@@ -1,0 +1,8 @@
+# Tenant details stay local
+config.json
+# Raw exports hold tenant object IDs. Publish the workbook and cropped screenshots instead.
+evidence/*.json
+.DS_Store
+~$*.xlsx
+evidence/*.csv
+docs/screenshots/*.png

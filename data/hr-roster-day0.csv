@@ -1,0 +1,101 @@
+EmployeeId,FirstName,LastName,Department,Role,ManagerId,EmploymentType,StartDate,ContractEndDate,Status
+E1001,Ibrahim,Okafor,Airport Operations,Operations Manager,,Employee,2019-10-15,,Active
+E1002,Fatou,Kowalski,Airport Operations,Duty Manager,E1001,Employee,2020-01-25,,Active
+E1003,Kira,Morales,Airport Operations,Duty Manager,E1001,Employee,2022-01-16,,Active
+E1004,Wei,Costa,Airport Operations,Duty Manager,E1001,Employee,2024-05-01,,Active
+E1005,Tariq,Novak,Airport Operations,Duty Manager,E1001,Employee,2019-09-30,,Active
+E1006,Tomas,Haddad,Airport Operations,Airside Operations Officer,E1001,Employee,2019-09-12,,Active
+E1007,Elena,Singh,Airport Operations,Airside Operations Officer,E1001,Employee,2022-06-28,,Active
+E1008,Erin,Park,Airport Operations,Airside Operations Officer,E1001,Employee,2026-04-10,,Active
+E1009,Uma,Pelletier,Airport Operations,Airside Operations Officer,E1001,Employee,2025-07-01,,Active
+E1010,Adrian,Patel,Airport Operations,Airside Operations Officer,E1001,Employee,2024-01-06,,Active
+E1011,Elias,Mensah,Airport Operations,Airside Operations Officer,E1001,Employee,2022-03-17,,Active
+E1012,Aaliyah,Bouchard,Airport Operations,Airside Operations Officer,E1001,Employee,2023-05-06,,Active
+E1013,Olivier,Sato,Airport Operations,Airside Operations Officer,E1001,Employee,2022-11-28,,Active
+E1014,Samir,Tremblay,Airport Operations,Airside Operations Officer,E1001,Employee,2019-04-09,,Active
+E1015,Emma,Chen,Airport Operations,Airside Operations Officer,E1001,Employee,2024-03-12,,Active
+E1016,Lucas,Ivanov,Airport Operations,Airside Operations Officer,E1001,Employee,2023-01-01,,Active
+E1017,Felix,Lavoie,Airport Operations,Gate Planner,E1001,Employee,2020-11-25,,Active
+E1018,Karim,Fortin,Airport Operations,Gate Planner,E1001,Employee,2025-11-13,,Active
+E1019,Simon,Silva,Airport Operations,Gate Planner,E1001,Employee,2020-04-30,,Active
+E1020,Tessa,Fraser,Airport Operations,Gate Planner,E1001,Employee,2024-07-21,,Active
+E1021,Leo,Rahman,Airport Operations,Gate Planner,E1001,Employee,2019-09-05,,Active
+E1022,Aiden,Khan,Airport Operations,Gate Planner,E1001,Employee,2021-06-18,,Active
+E1023,Malik,Gagnon,Security Screening,Screening Manager,,Employee,2022-03-29,,Active
+E1024,Jacob,Dubois,Security Screening,Screening Supervisor,E1023,Employee,2020-06-19,,Active
+E1025,Carlos,Osei,Security Screening,Screening Supervisor,E1023,Employee,2021-10-17,,Active
+E1026,Lina,Diallo,Security Screening,Screening Supervisor,E1023,Employee,2023-06-24,,Active
+E1027,Benoit,Nguyen,Security Screening,Screening Supervisor,E1023,Employee,2023-05-27,,Active
+E1028,Hugo,Roy,Security Screening,Screening Supervisor,E1023,Employee,2024-08-01,,Active
+E1029,Chloe,Larsen,Security Screening,Screening Officer,E1023,Employee,2019-12-03,,Active
+E1030,Farid,Murphy,Security Screening,Screening Officer,E1023,Employee,2020-11-18,,Active
+E1031,Pierre,Tremblay,Security Screening,Screening Officer,E1023,Employee,2024-01-20,,Active
+E1032,Rania,Chen,Security Screening,Screening Officer,E1023,Employee,2023-07-10,,Active
+E1033,Julie,Ivanov,Security Screening,Screening Officer,E1023,Employee,2025-03-06,,Active
+E1034,Noah,Lavoie,Security Screening,Screening Officer,E1023,Employee,2022-02-18,,Active
+E1035,Zoe,Fortin,Security Screening,Screening Officer,E1023,Employee,2020-07-20,,Active
+E1036,Jalen,Silva,Security Screening,Screening Officer,E1023,Employee,2023-11-05,,Active
+E1037,Priya,Fraser,Security Screening,Screening Officer,E1023,Employee,2025-03-09,,Active
+E1038,Celeste,Rahman,Security Screening,Screening Officer,E1023,Employee,2022-02-20,,Active
+E1039,Naomi,Khan,Security Screening,Screening Officer,E1023,Employee,2023-09-04,,Active
+E1040,Grace,Gagnon,Security Screening,Screening Officer,E1023,Employee,2023-01-15,,Active
+E1041,Dmitri,Dubois,Security Screening,Screening Officer,E1023,Employee,2023-04-14,,Active
+E1042,Zara,Osei,Security Screening,Screening Officer,E1023,Employee,2021-08-09,,Active
+E1043,Imani,Diallo,Security Screening,Screening Officer,E1023,Employee,2020-09-16,,Active
+E1044,Nora,Nguyen,Security Screening,Screening Officer,E1023,Employee,2019-12-12,,Active
+E1045,Hana,Roy,Security Screening,Screening Officer,E1023,Employee,2020-12-28,,Active
+E1046,Camille,Larsen,Security Screening,Screening Officer,E1023,Contractor,2026-03-02,2028-03-31,Active
+E1047,Owen,Murphy,Security Screening,Screening Officer,E1023,Contractor,2026-03-02,2028-03-31,Active
+E1048,Amara,Okafor,Security Screening,Screening Officer,E1023,Contractor,2026-03-02,2028-03-31,Active
+E1049,Nadia,Kowalski,Security Screening,Screening Officer,E1023,Contractor,2026-03-02,2028-03-31,Active
+E1050,Yusuf,Morales,Security Screening,Screening Officer,E1023,Contractor,2026-03-02,2026-12-11,Active
+E1051,Kenji,Costa,Ground Handling,Ground Handling Manager,,Employee,2024-06-15,,Active
+E1052,Omar,Novak,Ground Handling,Baggage Systems Technician,E1051,Employee,2025-08-16,,Active
+E1053,Nikhil,Haddad,Ground Handling,Baggage Systems Technician,E1051,Employee,2021-01-22,,Active
+E1054,Emeka,Singh,Ground Handling,Baggage Systems Technician,E1051,Employee,2021-12-18,,Active
+E1055,Diego,Park,Ground Handling,Baggage Systems Technician,E1051,Contractor,2026-03-02,2028-03-31,Active
+E1056,Jin,Pelletier,Ground Handling,Baggage Systems Technician,E1051,Contractor,2026-03-02,2026-11-30,Active
+E1057,Isaac,Patel,Ground Handling,Ramp Agent,E1051,Employee,2020-08-25,,Active
+E1058,Quinn,Mensah,Ground Handling,Ramp Agent,E1051,Employee,2023-09-19,,Active
+E1059,Rosa,Bouchard,Ground Handling,Ramp Agent,E1051,Employee,2025-01-04,,Active
+E1060,Theo,Sato,Ground Handling,Ramp Agent,E1051,Employee,2023-02-27,,Active
+E1061,Kai,Nguyen,Ground Handling,Ramp Agent,E1051,Employee,2025-11-08,,Active
+E1062,Marc,Roy,Ground Handling,Ramp Agent,E1051,Employee,2025-05-14,,Active
+E1063,Ines,Larsen,Ground Handling,Ramp Agent,E1051,Employee,2022-08-04,,Active
+E1064,Jasmine,Murphy,Ground Handling,Ramp Agent,E1051,Employee,2020-06-04,,Active
+E1065,Sara,Okafor,Ground Handling,Ramp Agent,E1051,Contractor,2026-03-02,2028-03-31,Active
+E1066,Danika,Kowalski,Ground Handling,Ramp Agent,E1051,Contractor,2026-03-02,2028-03-31,Active
+E1067,Henri,Morales,Ground Handling,Ramp Agent,E1051,Contractor,2026-03-02,2028-03-31,Active
+E1068,Ivy,Costa,Ground Handling,Ramp Agent,E1051,Contractor,2026-03-02,2028-03-31,Active
+E1069,Daniel,Novak,Ground Handling,Ramp Agent,E1051,Contractor,2026-03-02,2028-03-31,Active
+E1070,Anika,Haddad,Ground Handling,Ramp Agent,E1051,Contractor,2026-03-02,2026-10-30,Active
+E1071,Bruno,Singh,Passenger Services,Passenger Services Manager,,Employee,2023-06-02,,Active
+E1072,Gita,Park,Passenger Services,Passenger Service Agent,E1071,Employee,2023-06-25,,Active
+E1073,Isla,Pelletier,Passenger Services,Passenger Service Agent,E1071,Employee,2023-06-29,,Active
+E1074,Sofia,Patel,Passenger Services,Passenger Service Agent,E1071,Employee,2023-06-09,,Active
+E1075,Gabriel,Mensah,Passenger Services,Passenger Service Agent,E1071,Employee,2020-03-06,,Active
+E1076,Chantal,Bouchard,Passenger Services,Passenger Service Agent,E1071,Employee,2024-06-01,,Active
+E1077,Ruth,Sato,Passenger Services,Passenger Service Agent,E1071,Employee,2026-02-17,,Active
+E1078,Andre,Tremblay,Passenger Services,Passenger Service Agent,E1071,Employee,2023-07-05,,Active
+E1079,Mei,Chen,Passenger Services,Passenger Service Agent,E1071,Employee,2019-09-18,,Active
+E1080,Reza,Ivanov,Passenger Services,Passenger Service Agent,E1071,Employee,2021-02-25,,Active
+E1081,Yara,Lavoie,Passenger Services,Passenger Service Agent,E1071,Employee,2019-10-09,,Active
+E1082,Hamza,Fortin,Passenger Services,Passenger Service Agent,E1071,Contractor,2026-03-02,2028-03-31,Active
+E1083,Aya,Silva,Passenger Services,Passenger Service Agent,E1071,Contractor,2026-03-02,2028-03-31,Active
+E1084,Maya,Fraser,Passenger Services,Accessibility Coordinator,E1071,Employee,2020-11-01,,Active
+E1085,Mila,Rahman,Passenger Services,Accessibility Coordinator,E1071,Employee,2020-04-01,,Active
+E1086,Bianca,Khan,Passenger Services,Accessibility Coordinator,E1071,Employee,2022-10-30,,Active
+E1087,Amelie,Gagnon,Information Technology,IT Manager,,Employee,2025-10-02,,Active
+E1088,Farah,Dubois,Information Technology,Systems Administrator,E1087,Employee,2019-08-10,,Active
+E1089,Paola,Osei,Information Technology,Systems Administrator,E1087,Employee,2020-03-01,,Active
+E1090,Arjun,Diallo,Information Technology,Systems Administrator,E1087,Employee,2019-01-07,,Active
+E1091,Sanjay,Patel,Information Technology,IAM Analyst,E1087,Employee,2025-05-16,,Active
+E1092,Laila,Mensah,Information Technology,IAM Analyst,E1087,Employee,2020-09-17,,Active
+E1093,Caleb,Bouchard,Information Technology,Service Desk Analyst,E1087,Employee,2025-01-12,,Active
+E1094,Rafael,Sato,Information Technology,Service Desk Analyst,E1087,Employee,2020-02-26,,Active
+E1095,Beatriz,Tremblay,HR and Administration,HR Manager,,Employee,2023-02-04,,Active
+E1096,Antoine,Chen,HR and Administration,HR Advisor,E1095,Employee,2025-11-24,,Active
+E1097,Victor,Ivanov,HR and Administration,HR Advisor,E1095,Employee,2019-04-21,,Active
+E1098,Maeve,Lavoie,HR and Administration,HR Advisor,E1095,Employee,2019-10-22,,Active
+E1099,Devon,Fortin,HR and Administration,Badge Office Clerk,E1095,Employee,2021-05-07,,Active
+E1100,Jonas,Silva,HR and Administration,Badge Office Clerk,E1095,Employee,2025-11-26,,Active

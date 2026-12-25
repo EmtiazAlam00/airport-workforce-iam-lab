@@ -1,0 +1,85 @@
+# Airport Workforce IAM Lab
+
+**Status: in progress.** <!-- Change to "Complete" once the Results table is filled in from your own tenant. -->
+
+Identity lifecycle for a fictional airport in Microsoft Entra ID: 100 employees, 6 departments, 20 roles. It covers joiner, mover and leaver provisioning through Microsoft Graph, role-based groups, passkeys, Conditional Access and an access review.
+
+All people, tickets and the airport are invented. It runs in a personal lab tenant. The access problems found in the review were planted on purpose, which is explained below.
+
+## Why an airport
+
+A screening officer who moves to the badge office should lose screening access the same day. Airports have shift work, many contractors and a few roles where wrong access is a safety problem, so they make a good test of identity lifecycle controls.
+
+## How it works
+
+```mermaid
+flowchart LR
+  HR[HR roster CSV] --> T[Ticket]
+  T --> A{Approved by someone<br/>other than the requester?}
+  A -- No --> B[Blocked and logged]
+  A -- Yes --> G[Microsoft Graph]
+  M[Role matrix CSV] --> G
+  G --> E[Entra ID]
+  E --> V[Read back and compare]
+  V --> L[Closure log]
+  E --> R[Access review vs HR and role matrix]
+  R --> F[Findings: issue, risk, recommendation]
+```
+
+| Event | What the script does |
+|---|---|
+| Joiner | Creates the account, adds role groups, sets the manager. IT admins also get a separate admin account with a named owner |
+| Mover | Removes old access first, then adds new access and updates title, department and manager |
+| Leaver | Disables sign-in first, revokes sessions, removes groups, and disables any admin account the person owned |
+
+Every change is read back from Entra ID before the ticket closes.
+
+## Conditional Access
+
+| Policy | Applies to | Rule |
+|---|---|---|
+| CA01 | All users | MFA required |
+| CA02 | Security screening | Passkey required, sign in again after 8 hours |
+| CA03 | IT admin accounts | Passkey required, sign in again after 1 hour |
+| CA04 | All users | Legacy authentication blocked |
+| CA05 | Security screening, IT admins | Blocked outside Canada |
+
+A break-glass account is excluded from all five. Policies start in report-only mode, and the script refuses to run if the break-glass group is empty.
+
+## Results
+
+| Measure | Expected | My run |
+|---|---|---|
+| Joiner tickets closed | 100 | |
+| Mover tickets closed | 12 of 14 | |
+| Tickets blocked at approval | 2 (one pending, one self-approved) | |
+| Leaver tickets closed | 8 | |
+| Findings: access that does not match role | 4 | |
+| Findings: expired contractors | 3 | |
+| Findings: unowned admin accounts | 2 | |
+| Findings after remediation | 0 | |
+
+Evidence: [`evidence/IAM-Lab-Evidence.xlsx`](evidence/IAM-Lab-Evidence.xlsx) and `docs/screenshots/`.
+
+## What is simulated
+
+- Employees, tickets and approvals are generated data. There is no HR system or ticketing tool.
+- `07-Add-ReviewExceptions.ps1` plants the stale access and unowned admin accounts. The expired contractors come from end dates in the HR data. The review script does not read the planted list. It finds problems by comparing live Entra ID data with HR and the role matrix.
+- Passkeys were registered for a small pilot, not 100 people.
+- App groups such as `SG-APP-BaggageControl-Operator` stand for applications and are not connected to real ones.
+
+## Run it
+
+Test the logic without a tenant (PowerShell 7):
+
+```
+pwsh ./tests/Test-Offline.ps1
+```
+
+For a real tenant, follow [`docs/RUN-GUIDE.md`](docs/RUN-GUIDE.md).
+
+## What I would do next
+
+- Replace the CSV feed with HR-driven provisioning and Lifecycle Workflows
+- Make admin rights time-limited with Privileged Identity Management
+- Run the scripts under an app registration with a certificate and only the permissions each one needs

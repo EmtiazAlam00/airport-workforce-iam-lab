@@ -1,0 +1,5 @@
+{
+  "TenantId": "00000000-0000-0000-0000-000000000000",
+  "Domain": "yourtenant.onmicrosoft.com",
+  "BreakGlassUpn": "breakglass01@yourtenant.onmicrosoft.com"
+}

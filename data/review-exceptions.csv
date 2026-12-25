@@ -1,0 +1,7 @@
+Kind,EmployeeId,Group,AccountName,Story
+StaleAccess,E1030,SG-APP-ScreeningOps-User,,Moved to Badge Office; screening access handed back for a handover and never removed
+StaleAccess,E1058,SG-ROLE-RampAgent,,Old role group added back by hand to cover a shift
+StaleAccess,E1052,SG-APP-BaggageControl-Operator,,Moved to Service Desk but still able to operate baggage control
+StaleAccess,E1099,SG-APP-BadgeOffice-Issuer,,Moved to Passenger Services but can still issue badges
+UnownedAdmin,,SG-PRIV-IT-Admins,adm-legacy.fids,Left over from an old flight display project
+UnownedAdmin,,SG-PRIV-IT-Admins,adm-vendor.baggage,Created for a vendor and never assigned an owner

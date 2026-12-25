@@ -1,0 +1,21 @@
+Department,Role,Groups,HasAdminAccount
+Airport Operations,Operations Manager,SG-ALL-Workforce;SG-DEPT-AirportOps;SG-ROLE-OperationsManager;SG-APP-FlightOps-Editor;SG-APP-GatePlanning-Editor,FALSE
+Airport Operations,Duty Manager,SG-ALL-Workforce;SG-DEPT-AirportOps;SG-ROLE-DutyManager;SG-APP-FlightOps-Editor;SG-APP-GatePlanning-Editor,FALSE
+Airport Operations,Airside Operations Officer,SG-ALL-Workforce;SG-DEPT-AirportOps;SG-ROLE-AirsideOfficer;SG-APP-FlightOps-Editor,FALSE
+Airport Operations,Gate Planner,SG-ALL-Workforce;SG-DEPT-AirportOps;SG-ROLE-GatePlanner;SG-APP-FlightOps-Reader;SG-APP-GatePlanning-Editor,FALSE
+Security Screening,Screening Manager,SG-ALL-Workforce;SG-DEPT-SecurityScreening;SG-ROLE-ScreeningManager;SG-APP-ScreeningOps-Supervisor,FALSE
+Security Screening,Screening Supervisor,SG-ALL-Workforce;SG-DEPT-SecurityScreening;SG-ROLE-ScreeningSupervisor;SG-APP-ScreeningOps-Supervisor,FALSE
+Security Screening,Screening Officer,SG-ALL-Workforce;SG-DEPT-SecurityScreening;SG-ROLE-ScreeningOfficer;SG-APP-ScreeningOps-User,FALSE
+Ground Handling,Ground Handling Manager,SG-ALL-Workforce;SG-DEPT-GroundHandling;SG-ROLE-GroundManager;SG-APP-BaggageControl-Operator;SG-APP-FlightOps-Reader,FALSE
+Ground Handling,Baggage Systems Technician,SG-ALL-Workforce;SG-DEPT-GroundHandling;SG-ROLE-BaggageTechnician;SG-APP-BaggageControl-Operator,FALSE
+Ground Handling,Ramp Agent,SG-ALL-Workforce;SG-DEPT-GroundHandling;SG-ROLE-RampAgent;SG-APP-FlightOps-Reader,FALSE
+Passenger Services,Passenger Services Manager,SG-ALL-Workforce;SG-DEPT-PassengerServices;SG-ROLE-PassengerSvcManager;SG-APP-PassengerSvc-Agent;SG-APP-FlightOps-Reader,FALSE
+Passenger Services,Passenger Service Agent,SG-ALL-Workforce;SG-DEPT-PassengerServices;SG-ROLE-PassengerAgent;SG-APP-PassengerSvc-Agent,FALSE
+Passenger Services,Accessibility Coordinator,SG-ALL-Workforce;SG-DEPT-PassengerServices;SG-ROLE-AccessibilityCoord;SG-APP-PassengerSvc-Agent;SG-APP-FlightOps-Reader,FALSE
+Information Technology,IT Manager,SG-ALL-Workforce;SG-DEPT-IT;SG-ROLE-ITManager;SG-APP-ServiceDesk-Agent,FALSE
+Information Technology,Systems Administrator,SG-ALL-Workforce;SG-DEPT-IT;SG-ROLE-SystemsAdmin;SG-APP-ServiceDesk-Agent,TRUE
+Information Technology,IAM Analyst,SG-ALL-Workforce;SG-DEPT-IT;SG-ROLE-IAMAnalyst;SG-APP-ServiceDesk-Agent,TRUE
+Information Technology,Service Desk Analyst,SG-ALL-Workforce;SG-DEPT-IT;SG-ROLE-ServiceDesk;SG-APP-ServiceDesk-Agent,FALSE
+HR and Administration,HR Manager,SG-ALL-Workforce;SG-DEPT-HR;SG-ROLE-HRManager;SG-APP-HRIS-Editor,FALSE
+HR and Administration,HR Advisor,SG-ALL-Workforce;SG-DEPT-HR;SG-ROLE-HRAdvisor;SG-APP-HRIS-Editor,FALSE
+HR and Administration,Badge Office Clerk,SG-ALL-Workforce;SG-DEPT-HR;SG-ROLE-BadgeClerk;SG-APP-BadgeOffice-Issuer,FALSE
