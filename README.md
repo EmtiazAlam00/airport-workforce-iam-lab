@@ -1,6 +1,6 @@
 # Airport Workforce IAM Lab
 
-**Status: in progress.** <!-- Change to "Complete" once the Results table is filled in from your own tenant. -->
+**Status:** technical work complete (December 25, 2026). Finding write-ups in progress.
 
 Identity lifecycle for a fictional airport in Microsoft Entra ID: 100 employees, 6 departments, 20 roles. It covers joiner, mover and leaver provisioning through Microsoft Graph, role-based groups, passkeys, Conditional Access and an access review.
 
@@ -50,22 +50,24 @@ A break-glass account is excluded from all five. Policies start in report-only m
 
 | Measure | Expected | My run |
 |---|---|---|
-| Joiner tickets closed | 100 | |
-| Mover tickets closed | 12 of 14 | |
-| Tickets blocked at approval | 2 (one pending, one self-approved) | |
-| Leaver tickets closed | 8 | |
-| Findings: access that does not match role | 4 | |
-| Findings: expired contractors | 3 | |
-| Findings: unowned admin accounts | 2 | |
-| Findings after remediation | 0 | |
+| Joiner tickets closed | 100 | 100 |
+| Mover tickets closed | 12 of 14 | 12 of 14 |
+| Tickets blocked at approval | 2 (one pending, one self-approved) | 2 |
+| Leaver tickets closed | 8 | 8 (one needed a retry) |
+| Findings: access that does not match role | 4 | 4 |
+| Findings: expired contractors | 3 | 3 |
+| Findings: unowned admin accounts | 2 | 2 |
+| Findings after remediation | 0 | 0 |
 
-Evidence: [`evidence/IAM-Lab-Evidence.xlsx`](evidence/IAM-Lab-Evidence.xlsx) and `docs/screenshots/`.
+The leaver retry, and what caused it, is explained in the [progress log](docs/PROGRESS.md).
+
+Evidence: [`evidence/IAM-Lab-Evidence.xlsx`](evidence/IAM-Lab-Evidence.xlsx) and `evidence/public/`. The tenant domain is replaced with `airportlab.example` in published files.
 
 ## What is simulated
 
 - Employees, tickets and approvals are generated data. There is no HR system or ticketing tool.
 - `07-Add-ReviewExceptions.ps1` plants the stale access and unowned admin accounts. The expired contractors come from end dates in the HR data. The review script does not read the planted list. It finds problems by comparing live Entra ID data with HR and the role matrix.
-- Passkeys were registered for a small pilot, not 100 people.
+- Passkeys were registered for two pilot users, not 100 people.
 - App groups such as `SG-APP-BaggageControl-Operator` stand for applications and are not connected to real ones.
 
 ## Run it

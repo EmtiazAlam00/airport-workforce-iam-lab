@@ -1,0 +1,11 @@
+"ReviewId","Rule","Severity","UserPrincipalName","Department","JobTitle","Item","Evidence","Decision","Reviewer","Comment"
+"AR-001","Unowned admin account","High","adm-legacy.fids@airportlab.example","","Admin account","SG-PRIV-IT-Admins","Enabled admin account with no owner recorded","Disable","Emtiaz Alam","NA"
+"AR-002","Unowned admin account","High","adm-vendor.baggage@airportlab.example","","Admin account","SG-PRIV-IT-Admins","Enabled admin account with no owner recorded","Disable","Emtiaz Alam","NA"
+"AR-003","Expired contractor","High","anika.haddad@airportlab.example","Ground Handling","Ramp Agent","Account","Contract ended 2026-10-30, 56 days ago. Account still enabled","Disable","Alam","account should be disabled as contract has ended"
+"AR-004","Access does not match role","Medium","devon.fortin@airportlab.example","Passenger Services","Passenger Service Agent","SG-APP-BadgeOffice-Issuer","Current role is Passenger Service Agent, which does not include this group","Remove","Emtiaz Alam","NA"
+"AR-005","Access does not match role","Medium","farid.murphy@airportlab.example","HR and Administration","Badge Office Clerk","SG-APP-ScreeningOps-User","Current role is Badge Office Clerk, which does not include this group","Remove","Emtiaz Alam","NA"
+"AR-006","Expired contractor","High","jin.pelletier@airportlab.example","Ground Handling","Baggage Systems Technician","Account","Contract ended 2026-11-30, 25 days ago. Account still enabled","Disable","Alam","account should be disabled as contract has ended"
+"AR-007","Access does not match role","Medium","omar.novak@airportlab.example","Information Technology","Service Desk Analyst","SG-APP-BaggageControl-Operator","Current role is Service Desk Analyst, which does not include this group","Remove","Emtiaz Alam","Na"
+"AR-008","Access does not match role","Medium","quinn.mensah@airportlab.example","Airport Operations","Airside Operations Officer","SG-ROLE-RampAgent","Current role is Airside Operations Officer, which does not include this group","Remove","Emtiaz Alam","Na"
+"AR-009","Expired contractor","High","yusuf.morales@airportlab.example","Security Screening","Screening Officer","Account","Contract ended 2026-12-11, 14 days ago. Account still enabled","Disable","Alam","account should be disabled as contract has ended"
+
