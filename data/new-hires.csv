@@ -1,0 +1,6 @@
+EmployeeId,FirstName,LastName,Role,EmploymentType,StartDate,ContractEndDate,RequestedBy,Approver,ApprovedOn,Status
+E1101,Nadine,Bergeron,Screening Officer,Employee,2026-12-28,,Antoine Chen,Malik Gagnon,2026-12-26,Approved
+E1102,Marcus,Lindqvist,Ramp Agent,Contractor,2026-12-28,2027-06-30,Victor Ivanov,Kenji Costa,2026-12-26,Approved
+E1103,Leila,Farouk,Passenger Service Agent,Employee,2026-12-28,,Maeve Lavoie,Bruno Singh,2026-12-26,Approved
+E1104,Connor,Walsh,Gate Planner,Employee,2026-12-28,,Antoine Chen,Ibrahim Okafor,2026-12-26,Approved
+E1105,Hana,Kwon,Service Desk Analyst,Employee,2026-12-28,,Victor Ivanov,,,Pending

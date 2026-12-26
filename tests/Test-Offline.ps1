@@ -7,6 +7,7 @@ $env:IAMLAB_CONFIG = Join-Path $tmp 'config.json'; $env:IAMLAB_EVIDENCE = $tmp
 @{ TenantId = 'mock-tenant'; Domain = 'lab.example'; BreakGlassUpn = 'bg@lab.example' } | ConvertTo-Json | Set-Content $env:IAMLAB_CONFIG
 Import-Module "$PSScriptRoot/MockGraph.psm1" -Force -Global
 Reset-Mock 'bg@lab.example'
+$joiners = @(Import-Csv "$PSScriptRoot/../data/jml-tickets.csv" | Where-Object { $_.Type -eq 'Joiner' -and $_.Status -eq 'Approved' }).Count
 $s = "$PSScriptRoot/../scripts"; $script:bad = 0
 function Check($Name, $Actual, $Expected) {
     $ok = "$Actual" -eq "$Expected"; if (-not $ok) { $script:bad++ }
@@ -17,19 +18,19 @@ function Fails([scriptblock]$b) { try { & $b *> $null; $false } catch { $true } 
 try {
     & "$s/01-Initialize-Tenant.ps1" *> $null
     & "$s/02-Invoke-Joiner.ps1" *> $null
-    Check 'Joiners closed' @(Log | Where-Object { $_.Type -eq 'Joiner' -and $_.Result -eq 'Closed' }).Count 100
+    Check 'Joiners closed' @(Log | Where-Object { $_.Type -eq 'Joiner' -and $_.Result -eq 'Closed' }).Count $joiners
     $before = @(Log).Count; & "$s/02-Invoke-Joiner.ps1" *> $null
     Check 'Re-running joiners changes nothing' @(Log).Count $before
     & "$s/03-Invoke-Mover.ps1" *> $null
     Check 'Movers closed' @(Log | Where-Object { $_.Type -eq 'Mover' -and $_.Result -eq 'Closed' }).Count 12
-    Check 'Unapproved movers blocked' @(Log | Where-Object Result -eq 'Blocked').Count 2
+    Check 'Unapproved movers blocked' @(Log | Where-Object { $_.Type -eq 'Mover' -and $_.Result -eq 'Blocked' }).Count 2
     & "$s/04-Invoke-Leaver.ps1" *> $null
     Check 'Leavers closed' @(Log | Where-Object { $_.Type -eq 'Leaver' -and $_.Result -eq 'Closed' }).Count 8
     Check 'Disabled accounts (8 leavers + 1 admin account)' @((Get-MockState).Users.Values | Where-Object { -not $_.accountEnabled }).Count 9
     & "$s/08-Invoke-AccessReview.ps1" -AsOf 2026-10-01 -OutFile clean.csv *> $null
     Check 'Review is clean before problems are planted' @(Import-Csv "$tmp/clean.csv").Count 0
 
-    & "$s/05-Enable-Passkeys.ps1" -PilotUpn ((Log)[0].UserPrincipalName) *> $null
+    & "$s/05-Enable-Passkeys.ps1" -PilotUpn (Log | Where-Object Result -eq 'Closed' | Select-Object -First 1).UserPrincipalName *> $null
     & "$s/06-Deploy-ConditionalAccess.ps1" *> $null
     Check 'Policies in report-only' @((Get-MockState).Policies.Values | Where-Object state -eq 'enabledForReportingButNotEnforced').Count 5
     Check 'Enforce refused while security defaults are on' (Fails { & "$s/06-Deploy-ConditionalAccess.ps1" -Enforce -Confirm:$false }) True
