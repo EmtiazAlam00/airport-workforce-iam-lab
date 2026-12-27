@@ -68,6 +68,7 @@ The table covers the original run on December 24 and 25. On December 26, I added
 - [Five new hires, one not approved](docs/cases/01-new-hire-approval.md): provisioning and approval checks
 - [An offboarding that failed on an admin account](docs/cases/02-leaver-admin-account.md): terminations and troubleshooting
 - [A role change with old access left behind](docs/cases/03-mover-kept-old-access.md): role changes, access reviews and least privilege (planted problem)
+- [Contractors with active accounts after their contracts ended](docs/cases/04-expired-contractors.md): access reviews, contractor offboarding and a process fix
 
 Evidence: [`evidence/IAM-Lab-Evidence.xlsx`](evidence/IAM-Lab-Evidence.xlsx) and `evidence/public/`. The tenant domain is replaced with `airportlab.example` in published files.
 

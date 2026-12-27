@@ -135,13 +135,22 @@ function Test-Approval($Ticket) {
     if ([datetime]$Ticket.ApprovedOn -gt [datetime]$Ticket.EffectiveDate) { return 'Approved after the effective date' }
 }
 
+function Test-Contract($Person, [datetime]$AsOf = (Get-Date).Date) {
+    # Returns nothing when the person may have an account, otherwise the reason they may not.
+    if ($Person.EmploymentType -ne 'Contractor') { return }
+    if (-not $Person.ContractEndDate) { return 'Contractor has no contract end date' }
+    if ([datetime]$Person.ContractEndDate -lt $AsOf) { return "Contract ended $($Person.ContractEndDate)" }
+}
+
 function Get-OpenTickets([Parameter(Mandatory)][string]$Type) {
-    # Skips tickets already closed, and logs any that fail the approval check.
+    # Skips tickets already closed, and logs any that fail the approval or contract check.
     $log = Get-EvidencePath 'closure-log.csv'
     $done = @(if (Test-Path $log) { Import-Csv $log })
+    $hr = @{}; if ($Type -eq 'Joiner') { Get-LabData 'hr-roster-day0' | ForEach-Object { $hr[$_.EmployeeId] = $_ } }
     foreach ($t in Get-LabData 'jml-tickets' | Where-Object Type -eq $Type) {
         if ($done | Where-Object { $_.TicketId -eq $t.TicketId -and $_.Result -eq 'Closed' }) { continue }
         $why = Test-Approval $t
+        if (-not $why -and $Type -eq 'Joiner') { $why = Test-Contract $hr[$t.EmployeeId] }
         if ($why) {
             Write-Warning "$($t.TicketId) blocked: $why"
             if (-not ($done | Where-Object TicketId -eq $t.TicketId)) { Write-Closure $t -Result 'Blocked' -Note $why }

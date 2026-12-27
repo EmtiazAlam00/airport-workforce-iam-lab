@@ -56,7 +56,7 @@ Sign in as `labadmin` when the browser opens, and accept the permissions after r
 ./scripts/04-Invoke-Leaver.ps1
 ```
 
-Expect 100, 12 and 8 closed. Two mover tickets are **meant** to be blocked. If any fail, run the same script again. It picks up only what is not closed.
+Expect 102, 12 and 8 closed. Three joiner tickets (`JOIN-050`, `JOIN-056` and `JOIN-070`) are **meant** to be blocked because the contracts have ended, and two mover tickets because of their approvals. My original run closed 100 of 100 joiners, before the contract check and the five later hires were added. If any fail, run the same script again. It picks up only what is not closed.
 
 Before running 03, open one mover in Entra (Farid Murphy, `E1030`) and screenshot his groups. Screenshot them again afterwards.
 
@@ -113,7 +113,7 @@ If you lock yourself out, sign in as `breakglass01` and set the policy to Off.
 ./scripts/08-Invoke-AccessReview.ps1
 ```
 
-Expect 9 findings. Open `evidence/access-review.csv` and decide on each one: `Remove`, `Disable` or `Accept`. Add your name as Reviewer. Save as CSV, then:
+Expect 6 findings: 4 for access that does not match the role and 2 for unowned admin accounts. My original run had 9, because three expired contractors already had accounts. Open `evidence/access-review.csv` and decide on each one: `Remove`, `Disable` or `Accept`. Add your name as Reviewer. Save as CSV, then:
 
 ```powershell
 ./scripts/09-Resolve-Findings.ps1

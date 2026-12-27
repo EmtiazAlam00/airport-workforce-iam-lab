@@ -8,6 +8,9 @@ $env:IAMLAB_CONFIG = Join-Path $tmp 'config.json'; $env:IAMLAB_EVIDENCE = $tmp
 Import-Module "$PSScriptRoot/MockGraph.psm1" -Force -Global
 Reset-Mock 'bg@lab.example'
 $joiners = @(Import-Csv "$PSScriptRoot/../data/jml-tickets.csv" | Where-Object { $_.Type -eq 'Joiner' -and $_.Status -eq 'Approved' }).Count
+# Approved tickets whose contract is already over: JOIN-050, 056 and 070, plus any that end later as time passes.
+$ended = @(Import-Csv "$PSScriptRoot/../data/hr-roster-day0.csv" | Where-Object { $_.ContractEndDate -and [datetime]$_.ContractEndDate -lt (Get-Date).Date }).EmployeeId
+$expired = @(Import-Csv "$PSScriptRoot/../data/jml-tickets.csv" | Where-Object { $_.Type -eq 'Joiner' -and $_.Status -eq 'Approved' -and $_.EmployeeId -in $ended }).TicketId
 $s = "$PSScriptRoot/../scripts"; $script:bad = 0
 function Check($Name, $Actual, $Expected) {
     $ok = "$Actual" -eq "$Expected"; if (-not $ok) { $script:bad++ }
@@ -18,9 +21,27 @@ function Fails([scriptblock]$b) { try { & $b *> $null; $false } catch { $true } 
 try {
     & "$s/01-Initialize-Tenant.ps1" *> $null
     & "$s/02-Invoke-Joiner.ps1" *> $null
-    Check 'Joiners closed' @(Log | Where-Object { $_.Type -eq 'Joiner' -and $_.Result -eq 'Closed' }).Count $joiners
+    Check 'Joiners closed' @(Log | Where-Object { $_.Type -eq 'Joiner' -and $_.Result -eq 'Closed' }).Count ($joiners - $expired.Count)
+    Check 'Expired contractors blocked at joining' (@(Log | Where-Object { $_.Result -eq 'Blocked' -and $_.Note -like 'Contract ended*' }).TicketId -join ' ') ($expired -join ' ')
+    Check 'No account created for them' @((Get-MockState).Users.Values | Where-Object { $_.employeeId -in 'E1050', 'E1056', 'E1070' }).Count 0
     $before = @(Log).Count; & "$s/02-Invoke-Joiner.ps1" *> $null
     Check 'Re-running joiners changes nothing' @(Log).Count $before
+    $day = [datetime]'2026-12-25'
+    Check 'Contract ending today is allowed' (Test-Contract ([pscustomobject]@{ EmploymentType = 'Contractor'; ContractEndDate = '2026-12-25' }) $day) ''
+    Check 'Contract that ended yesterday is blocked' (Test-Contract ([pscustomobject]@{ EmploymentType = 'Contractor'; ContractEndDate = '2026-12-24' }) $day) 'Contract ended 2026-12-24'
+    Check 'Contractor with no end date is blocked' (Test-Contract ([pscustomobject]@{ EmploymentType = 'Contractor'; ContractEndDate = '' }) $day) 'Contractor has no contract end date'
+    Check 'Employee needs no end date' (Test-Contract ([pscustomobject]@{ EmploymentType = 'Employee'; ContractEndDate = '' }) $day) ''
+
+    # Accounts made before the contract check existed. The access review must still find them.
+    $roles = Get-RoleMap; $map = Get-LabGroupMap
+    foreach ($p in Get-LabData 'hr-roster-current' | Where-Object EmployeeId -in 'E1050', 'E1056', 'E1070') {
+        $id = (Invoke-Lab POST '/users' @{
+            accountEnabled = $true; displayName = "$($p.FirstName) $($p.LastName)"; userPrincipalName = "$($p.FirstName).$($p.LastName)@lab.example".ToLower()
+            companyName = Get-LabTag; department = $p.Department; jobTitle = $p.Role; employeeId = $p.EmployeeId
+            passwordProfile = @{ password = New-LabPassword }
+        }).id
+        foreach ($g in $roles[$p.Role].Groups) { Add-LabMember $map[$g] $id }
+    }
     & "$s/03-Invoke-Mover.ps1" *> $null
     Check 'Movers closed' @(Log | Where-Object { $_.Type -eq 'Mover' -and $_.Result -eq 'Closed' }).Count 12
     Check 'Unapproved movers blocked' @(Log | Where-Object { $_.Type -eq 'Mover' -and $_.Result -eq 'Blocked' }).Count 2
