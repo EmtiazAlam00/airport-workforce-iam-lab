@@ -1,6 +1,6 @@
 # Airport Workforce IAM Lab
 
-**Status:** technical work complete (December 25, 2026). Finding write-ups in progress.
+**Status:** complete (December 2026).
 
 Identity lifecycle for a fictional airport in Microsoft Entra ID: 100 employees, 6 departments, 20 roles. It covers joiner, mover and leaver provisioning through Microsoft Graph, role-based groups, passkeys, Conditional Access and an access review.
 
