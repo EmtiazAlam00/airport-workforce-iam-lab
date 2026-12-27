@@ -66,6 +66,7 @@ The table covers the original run on December 24 and 25. On December 26, I added
 ## Case studies
 
 - [Five new hires, one not approved](docs/cases/01-new-hire-approval.md): provisioning and approval checks
+- [An offboarding that failed on an admin account](docs/cases/02-leaver-admin-account.md): terminations and troubleshooting
 
 Evidence: [`evidence/IAM-Lab-Evidence.xlsx`](evidence/IAM-Lab-Evidence.xlsx) and `evidence/public/`. The tenant domain is replaced with `airportlab.example` in published files.
 
