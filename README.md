@@ -61,6 +61,12 @@ A break-glass account is excluded from all five. Policies start in report-only m
 
 The leaver retry, and what caused it, is explained in the [progress log](docs/PROGRESS.md).
 
+The table covers the original run on December 24 and 25. On December 26, I added five more joiners. Four closed on the first run, and one was blocked until its approval was recorded.
+
+## Case studies
+
+- [Five new hires, one not approved](docs/cases/01-new-hire-approval.md): provisioning and approval checks
+
 Evidence: [`evidence/IAM-Lab-Evidence.xlsx`](evidence/IAM-Lab-Evidence.xlsx) and `evidence/public/`. The tenant domain is replaced with `airportlab.example` in published files.
 
 ## What is simulated

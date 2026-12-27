@@ -121,3 +121,8 @@ LEAVE-005,Leaver,E1010,Adrian Patel,,,,Victor Ivanov,Ibrahim Okafor,2026-12-18,2
 LEAVE-006,Leaver,E1090,Arjun Diallo,,,,Maeve Lavoie,Amelie Gagnon,2026-12-18,2026-12-21,Approved,Resignation
 LEAVE-007,Leaver,E1094,Rafael Sato,,,,Antoine Chen,Amelie Gagnon,2026-12-18,2026-12-21,Approved,End of employment
 LEAVE-008,Leaver,E1077,Ruth Sato,,,,Victor Ivanov,Bruno Singh,2026-12-18,2026-12-21,Approved,Resignation
+JOIN-101,Joiner,E1101,Nadine Bergeron,,,,Antoine Chen,Malik Gagnon,2026-12-26,2026-12-28,Approved,New hire
+JOIN-102,Joiner,E1102,Marcus Lindqvist,,,,Victor Ivanov,Kenji Costa,2026-12-26,2026-12-28,Approved,New hire
+JOIN-103,Joiner,E1103,Leila Farouk,,,,Maeve Lavoie,Bruno Singh,2026-12-26,2026-12-28,Approved,New hire
+JOIN-104,Joiner,E1104,Connor Walsh,,,,Antoine Chen,Ibrahim Okafor,2026-12-26,2026-12-28,Approved,New hire
+JOIN-105,Joiner,E1105,Hana Kwon,,,,Victor Ivanov,Amelie Gagnon,2026-12-26,2026-12-28,Approved,New hire

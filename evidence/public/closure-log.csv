@@ -134,4 +134,9 @@ Content-Type: application/json
 "LEAVE-007","Leaver","E1094","rafael.sato@airportlab.example","Amelie Gagnon","2026-12-18","2026-12-25 03:27:05","SG-ALL-Workforce; SG-APP-ServiceDesk-Agent; SG-DEPT-IT; SG-ROLE-ServiceDesk","","True","Closed","Disabled, sessions revoked"
 "LEAVE-008","Leaver","E1077","ruth.sato@airportlab.example","Bruno Singh","2026-12-18","2026-12-25 03:27:07","SG-ALL-Workforce; SG-APP-PassengerSvc-Agent; SG-DEPT-PassengerServices; SG-ROLE-PassengerAgent","","True","Closed","Disabled, sessions revoked"
 "LEAVE-006","Leaver","E1090","arjun.diallo@airportlab.example","Amelie Gagnon","2026-12-18","2026-12-25 03:31:20","SG-ALL-Workforce; SG-APP-ServiceDesk-Agent; SG-DEPT-IT; SG-ROLE-SystemsAdmin","","True","Closed","Disabled, sessions revoked; admin account adm-arjun.diallo@airportlab.example also disabled"
-
+"JOIN-105","Joiner","E1105","","","","2026-12-26 21:58:13","","","n/a","Blocked","Status is Pending"
+"JOIN-101","Joiner","E1101","nadine.bergeron@airportlab.example","Malik Gagnon","2026-12-26","2026-12-26 21:58:17","","SG-ALL-Workforce; SG-DEPT-SecurityScreening; SG-ROLE-ScreeningOfficer; SG-APP-ScreeningOps-User","True","Closed",""
+"JOIN-102","Joiner","E1102","marcus.lindqvist@airportlab.example","Kenji Costa","2026-12-26","2026-12-26 21:58:18","","SG-ALL-Workforce; SG-DEPT-GroundHandling; SG-ROLE-RampAgent; SG-APP-FlightOps-Reader","True","Closed",""
+"JOIN-103","Joiner","E1103","leila.farouk@airportlab.example","Bruno Singh","2026-12-26","2026-12-26 21:58:20","","SG-ALL-Workforce; SG-DEPT-PassengerServices; SG-ROLE-PassengerAgent; SG-APP-PassengerSvc-Agent","True","Closed",""
+"JOIN-104","Joiner","E1104","connor.walsh@airportlab.example","Ibrahim Okafor","2026-12-26","2026-12-26 21:58:22","","SG-ALL-Workforce; SG-DEPT-AirportOps; SG-ROLE-GatePlanner; SG-APP-FlightOps-Reader; SG-APP-GatePlanning-Editor","True","Closed",""
+"JOIN-105","Joiner","E1105","hana.kwon@airportlab.example","Amelie Gagnon","2026-12-26","2026-12-26 22:21:56","","SG-ALL-Workforce; SG-DEPT-IT; SG-ROLE-ServiceDesk; SG-APP-ServiceDesk-Agent","True","Closed",""
