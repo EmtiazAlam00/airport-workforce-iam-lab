@@ -46,6 +46,8 @@ My offline tests had passed because they use a simulated version of Graph that d
 | 03:27:03 | `LEAVE-006` | Failed | 403, insufficient privileges |
 | 03:31:20 | `LEAVE-006` | Closed | Both accounts disabled, access removed and verified |
 
+![Closure log showing LEAVE-006 failed, then closed and verified](../screenshots/case2-log.png)
+
 The ticket closed about four minutes after it failed. The script disabled both accounts, revoked their sessions and removed Arjun's four access groups. It then checked in Entra ID that both accounts were disabled and that his access groups were gone.
 
 ## Prevention

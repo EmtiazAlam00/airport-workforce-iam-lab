@@ -21,6 +21,8 @@ A contractor whose work has ended no longer has a reason to sign in. If the acco
 
 The review compared the contract end dates in the HR records with the live accounts in Entra ID.
 
+![Access review findings for the three expired contractors](../screenshots/case4-findings.png)
+
 - **Why nobody had offboarded them:** HR still listed all three as `Active`, and none had a leaver ticket. The leaver process works from tickets, so it had nothing to act on.
 - **A second gap, in my own process:** the contracts had already ended when the joiner script created these accounts on December 25. At the time, the script checked for approval but not for an expired contract. It should have stopped these three tickets.
 
@@ -42,6 +44,8 @@ I disabled the accounts instead of deleting them, so they can still be checked o
 | 01:31 | Jin's and Yusuf's accounts disabled |
 
 The final review found no expired contractors with an enabled account, and no other findings.
+
+![Yusuf Morales's account in Entra ID: disabled, with no group memberships. Domain and object ID covered](../screenshots/case4-yusuf-disabled-redacted.png)
 
 In the offline tests, the new check blocks the same three tickets (`JOIN-050`, `JOIN-056` and `JOIN-070`) and creates no accounts for them. These tests use a simulated Graph. I have not run the new check on an expired contractor in the live tenant, and the original log rows are unchanged.
 

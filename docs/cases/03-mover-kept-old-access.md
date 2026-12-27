@@ -26,6 +26,8 @@ I ran an access review across 107 accounts. It compared each person's groups wit
 | Current role | Badge Office Clerk |
 | Extra access | `SG-APP-ScreeningOps-User` |
 
+![Access review finding AR-005 with the decision Remove](../screenshots/case3-finding.png)
+
 The closure log showed that the mover process had removed this group on December 25. The access had been added again later, so the role change itself had not failed.
 
 ## Action
@@ -45,6 +47,8 @@ My first remediation pass did not include a decision for Farid, so his extra acc
 | December 26, 01:31 | Screening group removed after the review |
 
 The final review found no problems on any account. Farid kept the four groups for his current role and nothing else.
+
+![Farid Murphy's four groups in Entra ID after the fix, with object IDs covered](../screenshots/case3-farid-groups-redacted.png)
 
 ## Prevention
 
