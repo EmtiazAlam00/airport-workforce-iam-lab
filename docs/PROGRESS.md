@@ -18,7 +18,7 @@ I registered passkeys for two pilot users, tested five Conditional Access polici
 
 ### Passkeys and Conditional Access
 
-- Pilots signed in with a one-time Temporary Access Pass to register a passkey, then used only the passkey.
+- Pilots signed in with a one-hour Temporary Access Pass to register a passkey, then used only the passkey.
 - Policies ran in report-only mode first, so I could check their effect in the sign-in logs before anyone was blocked.
 - Security defaults were turned off just before enforcement, because the Conditional Access policies replace them.
 

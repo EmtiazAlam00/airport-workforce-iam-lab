@@ -69,6 +69,7 @@ The table covers the original run on December 24 and 25. On December 26, I added
 - [An offboarding that failed on an admin account](docs/cases/02-leaver-admin-account.md): terminations and troubleshooting
 - [A role change with old access left behind](docs/cases/03-mover-kept-old-access.md): role changes, access reviews and least privilege (planted problem)
 - [Contractors with active accounts after their contracts ended](docs/cases/04-expired-contractors.md): access reviews, contractor offboarding and a process fix
+- [A new hire who needs a passkey before she has one](docs/cases/05-first-passkey.md): MFA, Conditional Access and first-day onboarding
 
 Evidence: [`evidence/IAM-Lab-Evidence.xlsx`](evidence/IAM-Lab-Evidence.xlsx) and `evidence/public/`. The tenant domain is replaced with `airportlab.example` in published files.
 
@@ -76,7 +77,7 @@ Evidence: [`evidence/IAM-Lab-Evidence.xlsx`](evidence/IAM-Lab-Evidence.xlsx) and
 
 - Employees, tickets and approvals are generated data. There is no HR system or ticketing tool.
 - `07-Add-ReviewExceptions.ps1` plants the stale access and unowned admin accounts. The expired contractors come from end dates in the HR data. The review script does not read the planted list. It finds problems by comparing live Entra ID data with HR and the role matrix.
-- Passkeys were registered for two pilot users, not 100 people.
+- Passkeys were registered for two pilot users and one new hire, not 100 people.
 - App groups such as `SG-APP-BaggageControl-Operator` stand for applications and are not connected to real ones.
 
 ## Run it
