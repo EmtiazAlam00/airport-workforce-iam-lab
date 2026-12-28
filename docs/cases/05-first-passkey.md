@@ -39,7 +39,7 @@ I checked two things:
 | 16:55 | Passkey registration started | Audit log |
 | 16:56 | Passkey registered | Audit log |
 | 16:57 to 17:24 | Nine sign-ins recorded, all with CA02 result `success` | Sign-in log |
-| 17:22 | Temporary pass not enough on its own: Entra ID asked for a passkey | Screenshot |
+| About 17:24 | Temporary pass not enough on its own: Entra ID asked for a passkey | Screenshot |
 
 **Yes, she could register a passkey.** She went from a temporary pass to a passkey in about four minutes, with no exception to the policy.
 
@@ -66,4 +66,4 @@ I had expected to need a separate onboarding group with its own rule. The test s
 - **Limit where security details can be registered,** such as only from the airport network.
 - **Alert on every temporary pass issued,** so an unexpected one is noticed.
 
-**Limits of this lab:** I played both the administrator and the new hire, on one computer. I tested one person in one tenant, and other policy settings could block registration. The audit log confirms when the passkey was registered, but I did not capture a sign-in log entry for the registration itself. The refused attempt is shown only by the screenshot, not by a log entry. The passkey was a synced one, stored in Google Password Manager. A company might require passkeys tied to one device for this role.
+**Limits of this lab:** I played both the administrator and the new hire, on one computer. I tested one person in one tenant, and other policy settings could block registration. The audit log confirms when the passkey was registered, but I did not capture a sign-in log entry for the registration itself. The refused attempt is shown only by the screenshot, not by a log entry, and its time comes from the screenshot file. The passkey was a synced one, stored in Google Password Manager. A company might require passkeys tied to one device for this role.
