@@ -61,7 +61,7 @@ A break-glass account is excluded from all five. Policies start in report-only m
 
 The leaver retry, and what caused it, is explained in the [progress log](docs/PROGRESS.md).
 
-The table covers the original run on December 24 and 25. On December 26, I added five more joiners. Four closed on the first run, and one was blocked until its approval was recorded.
+The table covers the original run on December 24 and 25. On December 26, I added five more joiners. Four closed on the first run, and one was blocked until its approval was recorded. On December 28 (UTC), I closed one more mover: a new ticket with an independent approval, replacing the self-approved one.
 
 ## Case studies
 
@@ -70,6 +70,7 @@ The table covers the original run on December 24 and 25. On December 26, I added
 - [A role change with old access left behind](docs/cases/03-mover-kept-old-access.md): role changes, access reviews and least privilege (planted problem)
 - [Contractors with active accounts after their contracts ended](docs/cases/04-expired-contractors.md): access reviews, contractor offboarding and a process fix
 - [A new hire who needs a passkey before she has one](docs/cases/05-first-passkey.md): MFA, Conditional Access and first-day onboarding
+- [A manager who approved their own request](docs/cases/06-self-approved-request.md): access requests and segregation of duties (planted problem)
 
 Evidence: [`evidence/IAM-Lab-Evidence.xlsx`](evidence/IAM-Lab-Evidence.xlsx) and `evidence/public/`. The tenant domain is replaced with `airportlab.example` in published files.
 

@@ -43,7 +43,7 @@ try {
         foreach ($g in $roles[$p.Role].Groups) { Add-LabMember $map[$g] $id }
     }
     & "$s/03-Invoke-Mover.ps1" *> $null
-    Check 'Movers closed' @(Log | Where-Object { $_.Type -eq 'Mover' -and $_.Result -eq 'Closed' }).Count 12
+    Check 'Movers closed' @(Log | Where-Object { $_.Type -eq 'Mover' -and $_.Result -eq 'Closed' }).Count 13
     Check 'Unapproved movers blocked' @(Log | Where-Object { $_.Type -eq 'Mover' -and $_.Result -eq 'Blocked' }).Count 2
     & "$s/04-Invoke-Leaver.ps1" *> $null
     Check 'Leavers closed' @(Log | Where-Object { $_.Type -eq 'Leaver' -and $_.Result -eq 'Closed' }).Count 8

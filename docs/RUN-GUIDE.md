@@ -56,7 +56,7 @@ Sign in as `labadmin` when the browser opens, and accept the permissions after r
 ./scripts/04-Invoke-Leaver.ps1
 ```
 
-Expect 102, 12 and 8 closed. Three joiner tickets (`JOIN-050`, `JOIN-056` and `JOIN-070`) are **meant** to be blocked because the contracts have ended, and two mover tickets because of their approvals. My original run closed 100 of 100 joiners, before the contract check and the five later hires were added. If any fail, run the same script again. It picks up only what is not closed.
+Expect 102, 13 and 8 closed. Three joiner tickets (`JOIN-050`, `JOIN-056` and `JOIN-070`) are **meant** to be blocked because the contracts have ended, and two mover tickets because of their approvals. My original run closed 100 of 100 joiners, before the contract check and the five later hires were added. If any fail, run the same script again. It picks up only what is not closed.
 
 Before running 03, open one mover in Entra (Farid Murphy, `E1030`) and screenshot his groups. Screenshot them again afterwards.
 

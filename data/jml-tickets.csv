@@ -113,6 +113,7 @@ MOVE-011,Mover,E1052,Omar Novak,Information Technology,Service Desk Analyst,E108
 MOVE-012,Mover,E1099,Devon Fortin,Passenger Services,Passenger Service Agent,E1071,Antoine Chen,Bruno Singh,2026-12-17,2026-12-18,Approved,Role change
 MOVE-013,Mover,E1074,Sofia Patel,Security Screening,Screening Officer,E1023,Victor Ivanov,,,2026-12-18,Pending,Role change (approval still outstanding)
 MOVE-014,Mover,E1059,Rosa Bouchard,Ground Handling,Baggage Systems Technician,E1051,Kenji Costa,Kenji Costa,2026-12-17,2026-12-18,Approved,Role change (requester approved own request)
+MOVE-015,Mover,E1059,Rosa Bouchard,Ground Handling,Baggage Systems Technician,E1051,Kenji Costa,Ibrahim Okafor,2026-12-27,2026-12-27,Approved,Role change (replaces MOVE-014 with an independent approval)
 LEAVE-001,Leaver,E1034,Noah Lavoie,,,,Antoine Chen,Malik Gagnon,2026-12-18,2026-12-21,Approved,End of employment
 LEAVE-002,Leaver,E1035,Zoe Fortin,,,,Victor Ivanov,Malik Gagnon,2026-12-18,2026-12-21,Approved,Resignation
 LEAVE-003,Leaver,E1061,Kai Nguyen,,,,Maeve Lavoie,Kenji Costa,2026-12-18,2026-12-21,Approved,Resignation
